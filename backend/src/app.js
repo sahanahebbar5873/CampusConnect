@@ -1,0 +1,2 @@
+const express=require('express');const cors=require('cors');const app=express();const {notFound,errorHandler}=require('./middleware/errorHandler');
+app.use(cors());app.use(express.json());app.get('/',(req,res)=>res.json({success:true,message:'College Event Management System API'}));app.use('/api/auth',require('./routes/authRoutes'));app.use('/api/events',require('./routes/eventRoutes'));app.use(notFound);app.use(errorHandler);module.exports=app;

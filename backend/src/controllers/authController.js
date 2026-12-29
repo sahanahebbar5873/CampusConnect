@@ -1,0 +1,3 @@
+const service=require('../services/authService');const {hasRequired,validEmail}=require('../utils/validation');const {ok,fail}=require('../utils/response');
+exports.register=async(req,res)=>{const b=req.body;if(!hasRequired(b,['name','email','password']))return fail(res,'Name, email and password required');if(!validEmail(b.email))return fail(res,'Valid email required');if(b.password.length<8)return fail(res,'Password must be at least 8 characters');return ok(res,await service.register(b),'Account created',201);};
+exports.login=async(req,res)=>{if(!hasRequired(req.body,['email','password']))return fail(res,'Email and password required');return ok(res,await service.login(req.body.email,req.body.password),'Login successful');};
